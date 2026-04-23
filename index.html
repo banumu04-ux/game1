@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="gameContainer">
+    <canvas id="gameCanvas"></canvas>
+    <div id="ui-layer">
+      <div id="startScreen">
+        <h1>Поймай кота</h1>
+        <p>Ночная смена охранника</p>
+        <p class="info">Смотрите камеры и ловите котов!<br>Если кот появился — нажмите "Поймать кота"<br>Пропустите 3 кота — вы уволены!<br>Продержитесь до 6:00 AM!</p>
+        <button id="startBtn">Начать смену</button>
+      </div>
+      <div id="hud" style="display:none;">
+        <div id="timeDisplay">12:00 AM</div>
+        <div id="missDisplay">Пропущено: 0 / 3</div>
+        <div id="caughtDisplay">Поймано: 0</div>
+        <div id="statusBar">
+          <span id="currentCamLabel">Камера: Коридор</span>
+        </div>
+      </div>
+      <div id="cameraPanel" style="display:none;">
+        <div id="cameraGrid">
+          <button class="camBtn" data-cam="0">CAM 1: Коридор</button>
+          <button class="camBtn" data-cam="1">CAM 2: Кухня</button>
+          <button class="camBtn" data-cam="2">CAM 3: Склад</button>
+          <button class="camBtn" data-cam="3">CAM 4: Офис</button>
+          <button class="camBtn" data-cam="4">CAM 5: Холл</button>
+          <button class="camBtn" data-cam="5">CAM 6: Серверная</button>
+        </div>
+        <button id="catchBtn" style="display:none;">Поймать кота!</button>
+      </div>
+      <div id="notification" style="display:none;"></div>
+      <div id="scanlines"></div>
+      <div id="gameOverScreen" style="display:none;">
+        <h1 id="gameOverTitle"></h1>
+        <p id="gameOverText"></p>
+        <p id="gameOverStats"></p>
+        <button id="restartBtn">Заново</button>
+      </div>
+    </div>
+  </div>
+  
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+      }
+    }
+  </script>
+  
+  <script type="module" src="main.js"></script>
+</body>
+</html>
